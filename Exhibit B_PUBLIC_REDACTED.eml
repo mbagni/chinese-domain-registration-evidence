@@ -1,0 +1,283 @@
+Return-Path: [REDACTED - recipient return path]
+X-Original-To: [REDACTED - recipient routing information]
+Delivered-To: [REDACTED - recipient routing information]
+Received: from postfix-inbound-1.inbound.mailchannels.net
+ (inbound-egress-7.mailchannels.net [23.83.220.5])	(using TLSv1.3 with cipher
+ TLS_AES_256_GCM_SHA384 (256/256 bits)	 key-exchange X25519 server-signature
+ RSA-PSS (2048 bits) server-digest SHA256)	(No client certificate requested)
+	by pdx1-sub0-mail-mx208.dreamhost.com (Postfix) with ESMTPS id
+ 4jm7Wz4sVgzB6Mk	for <[REDACTED – recipient email]>; Fri, 11 Dec 2026 04:03:43
+ -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; d=mailchannels.net; s=arc-2022; cv=none;
+	t=1796990618;
+	b=hVsNCLn1zbKgn4c+Ga0ptAq8qXVxHq4t7vDB1hiQx4qBEdzysqYqiEzEIiBsceTcTk1VPM
+	XxcFgxTj7sppLzzQY/zgg7khL1AdgH5dsjJK67VPKxPZ4N3NppQoJyrCSv89yXx56b94UQ
+	+Zet0TnJDcUtGdiUgLrjC38gef5/OliEXk3JAkUTV1x6NAmTv0oPUJsauwozRdnnFAvjq6
+	C9w7OCUOUL1ZLfWrriVDfPhqSLT1ySqviR1ncxU72Wz1YhNj6rCqlzuygHbhfKSAhygpiV
+	Ve2qb780yze2T/5vOyQ+iJbAFysB7/O0YoM2pB47xRx9/fRt+NzpmE3m4xtwxQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=mailchannels.net;
+	s=arc-2022; t=1796990618;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=KvlTv1MdvuTg9R0RBvtYVU4Mlp37zas1Mo5Leqa8GgA=;
+	b=nzFgwplyzoicWW+cYzZpX8G8IF+QZDDlg92OxmXOKxJha+juORVsGYXtVAhmY0QVHLniNb
+	CVyMoa2yxgSdu2vW4Vk0D3MivVdLebVQUWXEmntIW3ORcaVDoknjNbx2uXwHGn1TTdphch
+	zaz4686Ywpgq9VyZGPgrIuSa+qKnaC+NmAE6pHUa4JrzvqxNoAZc9O7mlrDj+G2QrGWm/G
+	+9pvYQ2/L/Kcz5yk8eiTdx4kP1sLpio51zDPOZLI0CLFMk7CU58QtrzJeZEh0whA5QCSM1
+	OR6sGJRFGD4ni3TybrxiCAV0YYu7erYvpOAaDyT5t3ArhuvPb6+KSEhjr/QMXQ==
+ARC-Authentication-Results: i=1;
+	inbound-rspamd-5fb6cb4f69-g6qhg;
+	none
+X-Message-ID: [REDACTED - message tracking identifier]
+Received: from honeydew.cherry.relay.mailchannels.net
+ (honeydew.cherry.relay.mailchannels.net [23.83.223.83])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
+	by 100.101.45.244 (trex/8.0.2);
+	Fri, 11 Dec 2026 12:03:43 +0000
+Authentication-Results: inbound.mailchannels.net; spf=pass
+ smtp.mailfrom=[REDACTED – recipient email]; dkim=pass
+ header.d=marcobagni.com; dmarc=none; arc=none
+Received-SPF: pass (dmarc-service-568cfb856c-zrjsr: domain of marcobagni.com
+ designates 23.83.223.83 as permitted sender) client-ip=23.83.223.83;
+ envelope-from=[REDACTED – recipient email];
+ helo=honeydew.cherry.relay.mailchannels.net;
+X-Sender-Id: dreamhost|x-authsender|[REDACTED – recipient email]
+X-Sender-Id: dreamhost|x-authsender|[REDACTED - recipient email]
+X-MC-Relay: Good
+X-MailChannels-SenderId: dreamhost|x-authsender|[REDACTED – recipient email]
+X-MailChannels-Auth-Id: dreamhost
+X-Towering-Relation: [REDACTED - message tracking identifier]
+X-MC-Loop-Signature: [REDACTED - message tracking identifier]
+X-MC-Ingress-Time: [REDACTED - message tracking identifier]
+Received: from pdx1-sub0-mail-a254.dreamhost.com (pop.dreamhost.com
+ [64.90.62.162])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
+	by 100.100.26.116 (trex/8.0.2);
+	Fri, 11 Dec 2026 12:03:38 +0000
+Received: from smtpclient.apple (unknown [[REDACTED - sender IP]])	(using TLSv1.3 with
+ cipher TLS_AES_128_GCM_SHA256 (128/128 bits)	 key-exchange X25519
+ server-signature RSA-PSS (2048 bits) server-digest SHA256)	(No client
+ certificate requested)	(Authenticated sender: [REDACTED - recipient email])	by
+ pdx1-sub0-mail-a254.dreamhost.com (Postfix) with ESMTPSA id 4jm7Ws2SLNz1040;
+	Fri, 11 Dec 2026 04:03:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marcobagni.com;
+	s=dreamhost; t=1796990617;
+	bh=KvlTv1MdvuTg9R0RBvtYVU4Mlp37zas1Mo5Leqa8GgA=;
+	h=Content-Type:Content-Transfer-Encoding:From:Subject:To:Date;
+	b=JU9+HebaD8MeD+JFuLX5K8x5RDdPVh+d1Eu3ueuUjhGQeXDaz8MD3WJIJL47KeXx3
+	 AGTp4KAnk6WWw+K2dr+V3ZxCckfh9J5W4mMGcRkdiQJgfe9rTE1y/bLEXrC0YjtNU9
+	 OvqrhGCJNHWUOhExS6GVDcMvMWARpeHxMvC+N7O+JU9dLNJQrlauRmcg5UFerYJk9s
+	 yldGtEne1hfpUmJn1ZBLsMQe8lQVQP6BcJo54fD87v/oKIEFGHBgk4wmPRClJYUNHa
+	 YzLHEAfX3fvRbmCHCIfEcrVzDcKWRbj+Y/thc35VmV8KKZ7UN+ey1LhWahIUy8N0he
+	 A9cH6N/ldhbqQ==
+Content-Type: multipart/alternative;
+ boundary="Apple-Mail-9FB7C7C1-977C-4BF7-9362-B9EC39FDE6EC"
+Content-Transfer-Encoding: 7bit
+From: Marco Bagni <[REDACTED – recipient email]>
+Mime-Version: 1.0 (1.0)
+Subject: Re: marcobagni
+Message-Id: [REDACTED - message tracking identifier]
+References: <202612111838258808470@cnnamesolution.net>
+In-Reply-To: <202612111838258808470@cnnamesolution.net>
+To: Kenny Liu <kenny@cnnamesolution.net>
+Date: Fri, 11 Dec 2026 13:03:23 +0100
+X-Mailer: iPad Mail (20H392)
+
+
+--Apple-Mail-9FB7C7C1-977C-4BF7-9362-B9EC39FDE6EC
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Dear Kenny,
+Thank you for your email.
+My name is Marco Bagni and I have NEVER applied or delegate anyone to registe=
+r a domain in my name in the Chinese domain namespace.
+If it is in your possibilities, please, deny the registration of any domain w=
+ith my name to anybody that is not myself.
+Thank you for your support and collaboration.
+
+Best regards,
+Marco Bagni
+
+Sent from my iPad
+
+> On Dec 11, 2026, at 11:38 AM, Kenny Liu <kenny@cnnamesolution.net> wrote:
+>=20
+> =EF=BB=BF
+> (Please Kindly forward this message to your CEO because this is urgent. If =
+you consider this has been sent to you wrongly, please disregard it. Thank yo=
+u.)
+> Dear CEO,
+> This email is from China domain name registration center, which primarily d=
+eal with the domain name registration in Shanghai, China. A request was recei=
+ved by us from Dekang Ltd on December 11, 2026. They desire to register "marc=
+obagni" as their internet keyword and Chinese domain names (marcobagni.cn, ma=
+rcobagni.com.cn, marcobagni.net.cn, marcobagni.org.cn). But after we review i=
+t, we notice this name conflicts with your company name or trademark. To reso=
+lve this situation properly, it's necessary to send a message to you and conf=
+irm if Dekang Ltd is your distributor or business partner in China?
+> =20
+> Best regards
+> Kenny Liu
+> General Manager
+> Domain Registrar
+>=20
+> Tel: +86-2161918696 | Fax: +86-2161918697 | Mob: [REDACTED =E2=80=93 mobile=
+ number]
+> 12F Kaike Building, No. 1801 Hongmei Road, Shanghai 200233, China
+
+--Apple-Mail-9FB7C7C1-977C-4BF7-9362-B9EC39FDE6EC
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><head><meta http-equiv=3D"content-type" content=3D"text/html; charset=
+=3Dutf-8"></head><body dir=3D"auto">Dear Kenny,<div>Thank you for your email.=
+</div><div>My name is Marco Bagni and I have NEVER applied or delegate anyone=
+ to register a domain in my name in the Chinese domain namespace.</div><div>I=
+f it is in your possibilities, please, deny the registration of any domain wi=
+th my name to anybody that is not myself.</div><div>Thank you for your suppor=
+t and collaboration.</div><div><br></div><div>Best regards,</div><div>Marco B=
+agni<br><br><div dir=3D"ltr">Sent from my iPad</div><div dir=3D"ltr"><br><blo=
+ckquote type=3D"cite">On Dec 11, 2026, at 11:38 AM, Kenny Liu &lt;kenny@cnnam=
+esolution.net&gt; wrote:<br><br></blockquote></div><blockquote type=3D"cite">=
+<div dir=3D"ltr">=EF=BB=BF
+
+<meta content=3D"text/html; charset=3Dutf-8" http-equiv=3D"Content-Type">
+
+
+<div style=3D"font-size:14px;font-family:Calibri;white-space:normal;word-spac=
+ing:0px;text-transform:none;font-weight:400;color:rgb(0,64,128);font-style:no=
+rmal;orphans:2;widows:1;letter-spacing:normal;background-color:rgb(255,255,25=
+5);text-indent:0px;-webkit-text-stroke-width:0px;font-variant-ligatures:norma=
+l;font-variant-caps:normal;text-decoration-thickness:initial;text-decoration-=
+style:initial;text-decoration-color:initial;"><span style=3D"font-size:14px;f=
+ont-family:Calibri, sans-serif;color:rgb(31,73,125);background-color:transpar=
+ent;"><span style=3D"font-size:15px;">
+<div style=3D"font-family:Calibri;white-space:normal;word-spacing:0px;text-tr=
+ansform:none;font-weight:400;color:rgb(0,64,128);font-style:normal;orphans:2;=
+widows:1;letter-spacing:normal;background-color:rgb(255,255,255);text-indent:=
+0px;-webkit-text-stroke-width:0px;font-variant-ligatures:normal;font-variant-=
+caps:normal;text-decoration-thickness:initial;text-decoration-style:initial;t=
+ext-decoration-color:initial;"><span style=3D"font-family:Calibri, sans-serif=
+;color:rgb(31,73,125);background-color:transparent;"><span style=3D"font-size=
+:14px;font-family:Calibri, sans-serif;color:rgb(31,73,125);background-color:t=
+ransparent;"><span style=3D"font-size:15px;"><span style=3D"font-size:15px;fo=
+nt-family:Calibri, sans-serif;color:rgb(31,73,125);"><span style=3D"font-size=
+:11pt;font-family:Calibri, sans-serif;color:rgb(31,73,125);"><span style=3D"f=
+ont-size:11pt;font-family:Calibri, sans-serif;color:rgb(31,73,125);">
+<p style=3D"margin-bottom:0px;margin-top:0px;"><span style=3D"font-size:14px;=
+font-family:Calibri, sans-serif;color:rgb(31,73,125);background-color:transpa=
+rent;"><span style=3D"font-size:15px;"><span style=3D"font-size:15px;font-fam=
+ily:Calibri, sans-serif;color:rgb(31,73,125);"><span style=3D"font-size:11pt;=
+font-family:Calibri, sans-serif;color:rgb(31,73,125);"><span style=3D"font-si=
+ze:11pt;font-family:Calibri, sans-serif;color:rgb(31,73,125);">(Please Kindly=
+ forward this message to your CEO because this is urgent. If you consider thi=
+s has been sent to you wrongly, please disregard it. Thank you.)<br>Dear=20
+CEO,<br>This email is from China domain name registration center, which prima=
+rily deal with the domain name registration in Shanghai, China. A request was=
+ received by us from Dekang Ltd on December 11, 2026. They desire to register=
+ "marcobagni" as their internet=20
+keyword and Chinese domain names (marcobagni.cn,=20
+marcobagni.com.cn, marcobagni.net.cn, marcobagni.org.cn). But after we review=
+ it, we notice this name conflicts=20
+with your company name or trademark. To resolve this situation=20
+properly, it's necessary to send a message to you and=20
+confirm if Dekang Ltd is=20
+your distributor or business partner in=20
+China?</span></span></span></span></span></p>
+<p style=3D"margin-bottom:0px;margin-top:0px;"><span style=3D"font-size:14px;=
+font-family:Calibri, sans-serif;color:rgb(31,73,125);background-color:transpa=
+rent;"><span style=3D"font-size:15px;"><span style=3D"font-size:15px;font-fam=
+ily:Calibri, sans-serif;color:rgb(31,73,125);"><span style=3D"font-size:11pt;=
+font-family:Calibri, sans-serif;color:rgb(31,73,125);"><span style=3D"font-si=
+ze:11pt;font-family:Calibri, sans-serif;color:rgb(31,73,125);"></span></span>=
+</span></span></span>&nbsp;</p></span></span></span></span></span></span></di=
+v></span></span></div>
+<div><span><span style=3D"font-size:11pt;font-family:Calibri, sans-serif;colo=
+r:rgb(31,73,125);"><span style=3D"font-size:11pt;"><span style=3D"font-size:1=
+1pt;"><span style=3D"font-size:11pt;font-family:Calibri, sans-serif;color:rgb=
+(31,73,125);"><span style=3D"font-size:11pt;"><span style=3D"font-size:11pt;"=
+><span style=3D"font-size:13px;font-family:Calibri, sans-serif;color:rgb(31,7=
+3,125);">Best=20
+regards</span></span></span></span></span></span></span></span></div>
+<div style=3D"font-size:14px;font-family:Tahoma;white-space:normal;word-spaci=
+ng:0px;text-transform:none;font-weight:400;color:rgb(0,64,128);font-style:nor=
+mal;orphans:2;widows:2;letter-spacing:normal;background-color:rgb(255,255,255=
+);text-indent:0px;-webkit-text-stroke-width:0px;font-variant-ligatures:normal=
+;font-variant-caps:normal;text-decoration-thickness:initial;text-decoration-s=
+tyle:initial;text-decoration-color:initial;">
+<div style=3D"font-size:11pt;widows:1;">
+<div style=3D"font-size:11pt;font-family:Calibri;position:static !important;">
+<div style=3D"font-size:11pt;color:rgb(0,64,128);">
+<div style=3D"font-size:11pt;font-family:Calibri;position:static !important;">
+<div style=3D"font-size:14px;color:rgb(0,64,128);widows:2;">
+<div>
+<hr id=3D"FMSigSeperator" style=3D"box-sizing:border-box;height:1px;width:210=
+px;" align=3D"left" color=3D"#b5c4df" size=3D"1">
+
+<div><span id=3D"_FoxFROMNAME">
+<div></div>
+<div>
+<div style=3D"font-size:11pt;font-family:Tahoma;widows:1;"><span style=3D"fon=
+t-size:11pt;font-family:Calibri, sans-serif;color:rgb(31,73,125);"><span styl=
+e=3D"font-size:11pt;"><span style=3D"font-size:11pt;">
+<div style=3D"font-size:11pt;font-family:Calibri;position:static !important;">
+<div style=3D"font-size:14px;color:rgb(0,64,128);widows:2;"><b style=3D"font-=
+size:16px;font-family:Tahoma;widows:1;background-color:transparent;"><span st=
+yle=3D"font-size:10pt;font-family:Calibri, sans-serif;color:rgb(31,73,125);">=
+Kenny=20
+Liu</span></b></div></div></span></span></span></div></div></span></div></div=
+></div></div></div></div></div>
+<div style=3D"font-family:Tahoma;widows:1;">
+<div style=3D"position:static !important;">
+<p class=3D"MsoNormal" style=3D"font-size:16px;margin-bottom:0px;font-family:=
+Calibri;margin-top:0px;line-height:26px;font-variant-numeric:normal;font-vari=
+ant-east-asian:normal;font-stretch:normal;"><span style=3D"font-size:10pt;fon=
+t-family:Calibri, sans-serif;color:rgb(31,73,125);">General=20
+Manager</span></p>
+<p class=3D"MsoNormal" style=3D"font-size:16px;margin-bottom:0px;font-family:=
+Calibri;margin-top:0px;line-height:26px;font-variant-numeric:normal;font-vari=
+ant-east-asian:normal;font-stretch:normal;"><span style=3D"font-size:10pt;fon=
+t-family:Calibri, sans-serif;color:rgb(31,73,125);"><span style=3D"font-size:=
+10pt;font-family:Calibri, sans-serif;color:rgb(31,73,125);"><span style=3D"fo=
+nt-size:10pt;font-family:Calibri, sans-serif;color:rgb(31,73,125);"><strong>D=
+omain=20
+Registrar</strong></span></span></span></p>
+<p class=3D"MsoNormal" style=3D"font-size:16px;margin-bottom:0px;font-family:=
+Calibri;margin-top:0px;line-height:26px;font-variant-numeric:normal;font-vari=
+ant-east-asian:normal;font-stretch:normal;"><span style=3D"font-size:10pt;fon=
+t-family:Calibri, sans-serif;color:rgb(31,73,125);"><span style=3D"font-size:=
+10pt;font-family:Calibri, sans-serif;color:rgb(31,73,125);"><img border=3D"0"=
+ hspace=3D"0" alt=3D"" src=3D"https://inboxcn.com/image727.png" width=3D"180"=
+ align=3D"baseline" height=3D"73" data-unique-identifier=3D""></span></span><=
+span style=3D"font-size:10pt;font-family:Calibri, sans-serif;color:rgb(31,73,=
+125);"><span style=3D"font-size:10pt;font-family:Calibri, sans-serif;color:rg=
+b(31,73,125);"></span></span></p>
+<p class=3D"MsoNormal" style=3D"font-size:16px;margin-bottom:0px;margin-top:0=
+px;line-height:26px;font-variant-numeric:normal;font-variant-east-asian:norma=
+l;font-stretch:normal;"><span style=3D"font-size:10pt;font-family:Calibri, sa=
+ns-serif;color:rgb(31,73,125);">Tel:=20
++86-2161918696 </span><span style=3D"font-size:13px;font-family:Calibri, sans=
+-serif;color:rgb(31,73,125);">|=20
+</span><span style=3D"font-size:13px;font-family:Calibri, sans-serif;color:rg=
+b(31,73,125);background-color:transparent;">Fax:=20
++86-2161918697 | </span><span style=3D"font-size:13px;font-family:Calibri, sa=
+ns-serif;color:rgb(31,73,125);background-color:transparent;">Mob:=20
+[REDACTED =E2=80=93 mobile number]</span></p>
+<p class=3D"MsoNormal" style=3D"margin-bottom:0px;margin-top:0px;line-height:=
+26px;font-variant-numeric:normal;font-variant-east-asian:normal;font-stretch:=
+normal;"><font color=3D"#1f497d" face=3D"Calibri, sans-serif"><span style=3D"=
+font-size:13px;">12F Kaike=20
+Building, No. 1801 Hongmei Road, Shanghai 200233,=20
+China</span></font></p></div></div></div>
+
+
+</div></blockquote></div></body></html>
+
+--Apple-Mail-9FB7C7C1-977C-4BF7-9362-B9EC39FDE6EC--
+

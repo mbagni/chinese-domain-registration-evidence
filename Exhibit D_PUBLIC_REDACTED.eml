@@ -1,0 +1,407 @@
+Return-Path: <kenny.liu@domainregistrar.cn>
+X-Original-To: [REDACTED - recipient routing information]
+Delivered-To: [REDACTED - recipient routing information]
+Received: from postfix-inbound-7.inbound.mailchannels.net
+ (inbound-egress-10.mailchannels.net [23.83.212.2])	(using TLSv1.3 with cipher
+ TLS_AES_256_GCM_SHA384 (256/256 bits)	 key-exchange X25519 server-signature
+ RSA-PSS (2048 bits) server-digest SHA256)	(No client certificate requested)
+	by pdx1-sub0-mail-mx208.dreamhost.com (Postfix) with ESMTPS id
+ 4jq41b35ZqzB89R	for <[REDACTED – recipient email]>; Tue, 15 Dec 2026 22:36:03
+ -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; d=mailchannels.net; s=arc-2022; cv=none;
+	t=1797402957;
+	b=mjnKodV2P/sQonVGQdEQzTmvGbpsMDM1w+ntRbUA8OhNFnMjhX1SzGT9s4pmylnMFgGHfF
+	KoIjK2+x9UBHVIho3l3EXvVikYp9dUcAhytcZ/GyVHMyZdlNePq9pnU255bbNf/aCOh7CT
+	EXuB8XJzycuE0X6G58DYFf7VoHgrEmiQ6Czut/oJcxtWnPUpy15tDAL/glAQaSaD4Xn3DX
+	6Mpe+NQzl0lDZSFqghEWV/WT26RqB8ChDMsF7N6seCa8k/PLQMnDcKILTKY1yWSR6Snx5u
+	SaldrN0eHO0GSwS7imrXKmYH/ODJMC+w2/LzBz/w70ZKIfqVZS4f2vQRypfT1Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=mailchannels.net;
+	s=arc-2022; t=1797402957;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=TWfE9sByJVO4O9aKYkfleW7xj5EtKHlCYKnDfhsQABA=;
+	b=VBXo6tRohEiamO4kYhViPeXQj/MQ0+qyjQSLZEAKzj+xk7xrxbe1s7mQ8gvhigDQKQwfzg
+	CegbRe5GlaqqAF1ULS/QWzvxKa51tBc0uE6mQrCsQdSYbrCEtt2gX//dfI0XTzSvh/r3oo
+	CnH+qHMgodrRLERn8FL+88nxz3fcUg0FzBgW1kSfKinE+W05DDbYzlkSERlk8r+09FBZyI
+	pZL022AYUOEyN2QxUOhKF3cyq1DVHnoByYzxfsXcv85YNf+IaWqcyzwYr+5vxe79JxRvny
+	yWrekZe+6qndtZmh6kcVBc049wXsnwUZf59BBjc6lKVfcjTgmHa8cxVpp00Vdw==
+ARC-Authentication-Results: i=1;
+	inbound-rspamd-5fb6cb4f69-mtccf;
+	none
+X-Message-ID: [REDACTED - message tracking identifier]
+Received: from out28-49.mail.aliyun.com (out28-49.mail.aliyun.com
+ [115.124.28.49])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
+	by 100.100.246.65 (trex/8.0.2);
+	Wed, 16 Dec 2026 06:36:03 +0000
+Authentication-Results: inbound.mailchannels.net;
+ spf=pass smtp.mailfrom=kenny.liu@domainregistrar.cn;
+ dkim=pass header.d=domainregistrar.cn;
+ dmarc=pass (policy=none; pct=100; status=pass);
+ arc=none
+Received-SPF: pass (dmarc-service-568cfb856c-jc5cw: domain of
+ domainregistrar.cn designates 115.124.28.49 as permitted sender)
+ client-ip=115.124.28.49; envelope-from=kenny.liu@domainregistrar.cn;
+ helo=out28-49.mail.aliyun.com;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;	d=domainregistrar.cn;
+ s=default;	t=1797402952;
+ h=Date:From:To:Subject:Mime-Version:Message-ID:Content-Type;
+	bh=TWfE9sByJVO4O9aKYkfleW7xj5EtKHlCYKnDfhsQABA=;	=?utf-8?q?b=3DFNaWcQ1d50XV?=
+ =?utf-8?q?Dz1PuleNlm8D0+zuOwquxZ52N5GPlEASfd4s1niapUSmlNeZ6cCA+V7Wv2L08pfl+?=
+ =?utf-8?q?hyRvJyqTrNm0AV9tjCtD8k2aDhzlsdyhEomu/n0yO7FzDL4GK0eVYyGEo67KTe15S?=
+ =?utf-8?q?iVr9GMVKiFlzRDpYvy8itbqWeF0VPKiqGUP1+S2A6zofwupvJAPytVhY62Wz0wZNq?=
+ =?utf-8?q?08OBP9GHiWjVAh8cuQv+E2KFWxVz7Sfoj0ncCbJETHUsV3fyFPr4LIl3C+8pV6Z4G?=
+ =?utf-8?q?TCAXJ0odQj49iD3K0wwGZKpO4XG538K8r7qw/C+MJp2ZHrtRxooov6QtElA8S7KRy?=
+ =?utf-8?q?mbnUg=3D=3D?=
+X-Alimail-AntiSpam: =?utf-8?q?AC=3DCONTINUE=3BBC=3D0=2E1255913=7C-1=3BCH=3Dg?=
+ =?utf-8?q?reen=3BDM=3D=7CCONTINUE=7Cfalse=7C=3BDS=3DCONTINUE=7Cham=5Fregula?=
+ =?utf-8?q?r=5Fdialog=7C0=2E108965-0=2E0362528-0=2E854783=3BFP=3D19667481203?=
+ =?utf-8?q?25499357=7C0=7C0=7C0=7C0=7C-1=7C-1=7C-1=3BHT=3Dmaildocker-content?=
+ =?utf-8?q?spam033068002237=3BMF=3Dkenny=2Eliu=40domainregistrar=2Ecn=3BNM?=
+ =?utf-8?b?PTE7UEg9RFM7Uk49MTtSVD0xO1NSPTA7VEk9U01UUERfLS0tLmtQMDBzbXhfMTc5?=
+ =?utf-8?q?7402951=3B?=
+Received: from domainregistrar.cn(mailfrom:kenny.liu@domainregistrar.cn
+ fp:SMTPD_---.kP00smx_1797402951 cluster:ay29)          by
+ smtp.aliyun-inc.com;          Wed, 16 Dec 2026 14:35:51 +0800
+Date: Wed, 16 Dec 2026 14:35:39 +0800
+From: Kenny Liu <kenny.liu@domainregistrar.cn>
+To: "m.bagni" <[REDACTED – recipient email]>
+Subject: Re: marcobagni
+X-Priority: 3
+X-Has-Attach: no
+X-Mailer: Foxmail 7, 0, 1, 91[cn]
+Mime-Version: 1.0
+Message-ID: <202612161435492083413@domainregistrar.cn>
+Content-Type: multipart/alternative;
+	boundary="=====001_Dragon113526613820_====="
+
+This is a multi-part message in MIME format.
+
+--=====001_Dragon113526613820_=====
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Dear Marco Bagni, Based on your company having no relationship with them, we =
+have already suggested that they should choose a different name to avoid this=
+ conflict. However, they insist on using this name as their Chinese domain na=
+mes (marcobagni.cn, marcobagni.com.cn, marcobagni.net.cn, marcobagni.org.cn) =
+and internet keyword. In our opinion, maybe they operate a similar business t=
+o yours and intend to register them to promote their own company. As is gener=
+ally known, domain name registration under international principles is open t=
+o companies and individuals. Any company or individual can register any domai=
+n name and internet keyword which have not yet been registered. Because your =
+company has not registered these Chinese domain names and internet keyword, a=
+ny company or individual can obtain them by registration.  However, in order =
+to avoid this conflict, the trademark or original name owner has priority to =
+register the Chinese domain name and internet keyword during our dispute peri=
+od.  If your company is the original owner of this name and wants to register=
+ these Chinese domain names (marcobagni.cn, marcobagni.com.cn, marcobagni.net=
+.cn, marcobagni.org.cn) and internet keyword to prevent other people from usi=
+ng them, please let us know. We can forward you an application form with a pr=
+ice list to help your company register these Chinese domain names and interne=
+t keyword during our dispute period if you want to register them. Best regard=
+sKenny Liu
+General Manager
+
+Domain Registrar
+
+
+
+https://www.domainregistrar.cn
+
+Tel: +86-2161918696 Fax: +86-2161918697 Mob: [REDACTED =E2=80=93 mobile numbe=
+r]
+
+12F Kaike Building, No. 1801 Hongmei Road, Shanghai 200233, China
+
+--=====001_Dragon113526613820_=====
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD>
+<META content=3D"text/html; charset=3Dutf-8" http-equiv=3DContent-Type>
+<META name=3DGENERATOR content=3D"MSHTML 11.00.10570.1001"></HEAD>
+<BODY>
+<DIV=20
+style=3D"FONT-SIZE: 14px; FONT-FAMILY: Calibri; WHITE-SPACE: normal; WORD-SPA=
+CING: 0px; TEXT-TRANSFORM: none; FONT-WEIGHT: 400; COLOR: rgb(0,64,128); FONT=
+-STYLE: normal; ORPHANS: 2; WIDOWS: 1; LETTER-SPACING: normal; BACKGROUND-COL=
+OR: rgb(255,255,255); TEXT-INDENT: 0px; -webkit-text-stroke-width: 0px; font-=
+variant-ligatures: normal; font-variant-caps: normal; text-decoration-thickne=
+ss: initial; text-decoration-style: initial; text-decoration-color: initial">=
+<SPAN=20
+style=3D"FONT-SIZE: 15px; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)">
+<DIV=20
+style=3D"FONT-SIZE: 14px; FONT-FAMILY: ; WHITE-SPACE: normal; WORD-SPACING: 0=
+px; TEXT-TRANSFORM: none; FONT-WEIGHT: 400; COLOR: rgb(0,0,0); FONT-STYLE: no=
+rmal; ORPHANS: 2; WIDOWS: 2; LETTER-SPACING: normal; BACKGROUND-COLOR: rgb(25=
+5,255,255); TEXT-INDENT: 0px; -webkit-text-stroke-width: 0px; font-variant-li=
+gatures: normal; font-variant-caps: normal; text-decoration-thickness: initia=
+l; text-decoration-style: initial; text-decoration-color: initial; Tahoma: ">=
+<SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)">Dear=20
+Marco Bagni,</SPAN></SPAN></DIV>
+<DIV=20
+style=3D"FONT-SIZE: 14px; FONT-FAMILY: ; WHITE-SPACE: normal; WORD-SPACING: 0=
+px; TEXT-TRANSFORM: none; FONT-WEIGHT: 400; COLOR: rgb(0,0,0); FONT-STYLE: no=
+rmal; ORPHANS: 2; WIDOWS: 2; LETTER-SPACING: normal; BACKGROUND-COLOR: rgb(25=
+5,255,255); TEXT-INDENT: 0px; -webkit-text-stroke-width: 0px; font-variant-li=
+gatures: normal; font-variant-caps: normal; text-decoration-thickness: initia=
+l; text-decoration-style: initial; text-decoration-color: initial; Tahoma: ">=
+<SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"></SPAN></SPAN>&nbsp;</DIV>
+<DIV=20
+style=3D"FONT-SIZE: 14px; FONT-FAMILY: ; WHITE-SPACE: normal; WORD-SPACING: 0=
+px; TEXT-TRANSFORM: none; FONT-WEIGHT: 400; COLOR: rgb(0,0,0); FONT-STYLE: no=
+rmal; ORPHANS: 2; WIDOWS: 2; LETTER-SPACING: normal; BACKGROUND-COLOR: rgb(25=
+5,255,255); TEXT-INDENT: 0px; -webkit-text-stroke-width: 0px; font-variant-li=
+gatures: normal; font-variant-caps: normal; text-decoration-thickness: initia=
+l; text-decoration-style: initial; text-decoration-color: initial; Tahoma: ">=
+<SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"></SPAN></SPAN><SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)">Based=20
+on your company having no relationship with them, we have already suggested t=
+hat=20
+they should choose a different name to avoid this conflict. However, they ins=
+ist=20
+on using this name as their Chinese domain names (marcobagni.cn,=20
+marcobagni.com.cn, marcobagni.net.cn, marcobagni.org.cn) and internet=20
+keyword. In our opinion, maybe they operate a similar business to yours=20
+and intend to register them to promote their own=20
+company.</SPAN></SPAN></DIV>
+<DIV=20
+style=3D"FONT-SIZE: 14px; FONT-FAMILY: ; WHITE-SPACE: normal; WORD-SPACING: 0=
+px; TEXT-TRANSFORM: none; FONT-WEIGHT: 400; COLOR: rgb(0,0,0); FONT-STYLE: no=
+rmal; ORPHANS: 2; WIDOWS: 2; LETTER-SPACING: normal; BACKGROUND-COLOR: rgb(25=
+5,255,255); TEXT-INDENT: 0px; -webkit-text-stroke-width: 0px; font-variant-li=
+gatures: normal; font-variant-caps: normal; text-decoration-thickness: initia=
+l; text-decoration-style: initial; text-decoration-color: initial; Tahoma: ">=
+<SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"></SPAN></SPAN>&nbsp;</DIV>
+<DIV=20
+style=3D"FONT-SIZE: 14px; FONT-FAMILY: ; WHITE-SPACE: normal; WORD-SPACING: 0=
+px; TEXT-TRANSFORM: none; FONT-WEIGHT: 400; COLOR: rgb(0,0,0); FONT-STYLE: no=
+rmal; ORPHANS: 2; WIDOWS: 2; LETTER-SPACING: normal; BACKGROUND-COLOR: rgb(25=
+5,255,255); TEXT-INDENT: 0px; -webkit-text-stroke-width: 0px; font-variant-li=
+gatures: normal; font-variant-caps: normal; text-decoration-thickness: initia=
+l; text-decoration-style: initial; text-decoration-color: initial; Tahoma: ">=
+<SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)">As is generally known, domain name registration under=20
+international principles is open to companies and individuals. Any company or=
+=20
+individual can register any domain name and internet keyword which have not y=
+et=20
+been registered. Because your company has not registered these Chinese domain=
+=20
+names and internet keyword, any company or individual can=20
+obtain them by registration. </SPAN></SPAN></DIV>
+<DIV=20
+style=3D"FONT-SIZE: 14px; FONT-FAMILY: ; WHITE-SPACE: normal; WORD-SPACING: 0=
+px; TEXT-TRANSFORM: none; FONT-WEIGHT: 400; COLOR: rgb(0,0,0); FONT-STYLE: no=
+rmal; ORPHANS: 2; WIDOWS: 2; LETTER-SPACING: normal; BACKGROUND-COLOR: rgb(25=
+5,255,255); TEXT-INDENT: 0px; -webkit-text-stroke-width: 0px; font-variant-li=
+gatures: normal; font-variant-caps: normal; text-decoration-thickness: initia=
+l; text-decoration-style: initial; text-decoration-color: initial; Tahoma: ">=
+<SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"></SPAN></SPAN>&nbsp;</DIV>
+<DIV=20
+style=3D"FONT-SIZE: 14px; FONT-FAMILY: ; WHITE-SPACE: normal; WORD-SPACING: 0=
+px; TEXT-TRANSFORM: none; FONT-WEIGHT: 400; COLOR: rgb(0,0,0); FONT-STYLE: no=
+rmal; ORPHANS: 2; WIDOWS: 2; LETTER-SPACING: normal; BACKGROUND-COLOR: rgb(25=
+5,255,255); TEXT-INDENT: 0px; -webkit-text-stroke-width: 0px; font-variant-li=
+gatures: normal; font-variant-caps: normal; text-decoration-thickness: initia=
+l; text-decoration-style: initial; text-decoration-color: initial; Tahoma: ">=
+<SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)">However,=20
+in order to avoid this conflict, the trademark or original name owner has=20
+priority to register the Chinese domain name and internet keyword=20
+during&nbsp;our dispute period. </SPAN></SPAN></DIV>
+<DIV=20
+style=3D"FONT-SIZE: 14px; FONT-FAMILY: ; WHITE-SPACE: normal; WORD-SPACING: 0=
+px; TEXT-TRANSFORM: none; FONT-WEIGHT: 400; COLOR: rgb(0,0,0); FONT-STYLE: no=
+rmal; ORPHANS: 2; WIDOWS: 2; LETTER-SPACING: normal; BACKGROUND-COLOR: rgb(25=
+5,255,255); TEXT-INDENT: 0px; -webkit-text-stroke-width: 0px; font-variant-li=
+gatures: normal; font-variant-caps: normal; text-decoration-thickness: initia=
+l; text-decoration-style: initial; text-decoration-color: initial; Tahoma: ">=
+<SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"></SPAN></SPAN>&nbsp;</DIV>
+<DIV=20
+style=3D"FONT-SIZE: 14px; FONT-FAMILY: ; WHITE-SPACE: normal; WORD-SPACING: 0=
+px; TEXT-TRANSFORM: none; FONT-WEIGHT: 400; COLOR: rgb(0,0,0); FONT-STYLE: no=
+rmal; ORPHANS: 2; WIDOWS: 2; LETTER-SPACING: normal; BACKGROUND-COLOR: rgb(25=
+5,255,255); TEXT-INDENT: 0px; -webkit-text-stroke-width: 0px; font-variant-li=
+gatures: normal; font-variant-caps: normal; text-decoration-thickness: initia=
+l; text-decoration-style: initial; text-decoration-color: initial; Tahoma: ">=
+<SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)">If=20
+your company is the original owner of this name and wants to register these=20
+Chinese domain names (marcobagni.cn, marcobagni.com.cn, marcobagni.net.cn,=20
+marcobagni.org.cn) and internet keyword to prevent other people from using=20
+them, please let us know. We can forward you an application=20
+form with a price list to help your company register these Chinese domain nam=
+es=20
+and internet keyword during our dispute period if you want to register=20
+them.</SPAN></SPAN></DIV>
+<DIV=20
+style=3D"FONT-SIZE: 14px; FONT-FAMILY: ; WHITE-SPACE: normal; WORD-SPACING: 0=
+px; TEXT-TRANSFORM: none; FONT-WEIGHT: 400; COLOR: rgb(0,0,0); FONT-STYLE: no=
+rmal; ORPHANS: 2; WIDOWS: 2; LETTER-SPACING: normal; BACKGROUND-COLOR: rgb(25=
+5,255,255); TEXT-INDENT: 0px; -webkit-text-stroke-width: 0px; font-variant-li=
+gatures: normal; font-variant-caps: normal; text-decoration-thickness: initia=
+l; text-decoration-style: initial; text-decoration-color: initial; Tahoma: ">=
+</SPAN><SPAN=20
+style=3D"FONT-SIZE: 14px; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125); BACKGROUND-COLOR: transparent">&nbsp;</DIV></DIV></SPAN>
+<DIV=20
+style=3D"FONT-SIZE: 14px; FONT-FAMILY: Tahoma; WHITE-SPACE: normal; WORD-SPAC=
+ING: 0px; TEXT-TRANSFORM: none; FONT-WEIGHT: 400; COLOR: rgb(0,64,128); FONT-=
+STYLE: normal; ORPHANS: 2; WIDOWS: 2; LETTER-SPACING: normal; BACKGROUND-COLO=
+R: rgb(255,255,255); TEXT-INDENT: 0px; -webkit-text-stroke-width: 0px; font-v=
+ariant-ligatures: normal; font-variant-caps: normal; text-decoration-thicknes=
+s: initial; text-decoration-style: initial; text-decoration-color: initial"><=
+SPAN=20
+id=3D_FoxFROMNAME>
+<DIV style=3D"FONT-SIZE: 11pt; WIDOWS: 1"><SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><SPAN=20
+style=3D"FONT-SIZE: 11pt"><SPAN style=3D"FONT-SIZE: 11pt">
+<DIV style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri; POSITION: static !import=
+ant">
+<DIV style=3D"FONT-SIZE: 11pt; COLOR: rgb(0,64,128)"><SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><SPAN=20
+style=3D"FONT-SIZE: 11pt"><SPAN style=3D"FONT-SIZE: 11pt">
+<DIV style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri; POSITION: static !import=
+ant">
+<DIV style=3D"FONT-SIZE: 14px; COLOR: rgb(0,64,128); WIDOWS: 2">
+<DIV><SPAN=20
+style=3D"FONT-SIZE: 13px; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)">Best=20
+regards</SPAN></DIV>
+<DIV>
+<HR id=3DFMSigSeperator style=3D"BOX-SIZING: border-box; HEIGHT: 1px; WIDTH: =
+210px"=20
+align=3Dleft color=3D#b5c4df SIZE=3D1>
+
+<DIV><SPAN id=3D_FoxFROMNAME>
+<DIV></DIV>
+<DIV>
+<DIV style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Tahoma; WIDOWS: 1"><SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><SPAN=20
+style=3D"FONT-SIZE: 11pt"><SPAN style=3D"FONT-SIZE: 11pt">
+<DIV style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri; POSITION: static !import=
+ant">
+<DIV style=3D"FONT-SIZE: 14px; COLOR: rgb(0,64,128); WIDOWS: 2"><SPAN=20
+style=3D"FONT-SIZE: 10pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><SPAN=20
+style=3D"FONT-SIZE: 10pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><SPAN><SPAN=20
+style=3D"FONT-SIZE: 11pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><SPAN=20
+style=3D"FONT-SIZE: 11pt"><SPAN style=3D"FONT-SIZE: 11pt"><SPAN=20
+style=3D"FONT-SIZE: 10pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><SPAN=20
+style=3D"FONT-SIZE: 10pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><STRONG>Kenny Liu</STRONG></SPAN></SPAN></SPAN></SPAN></SPAN></SPAN></S=
+PAN></SPAN></DIV></DIV></SPAN></SPAN></SPAN></DIV></DIV></SPAN></DIV></DIV></=
+DIV></DIV></SPAN></SPAN></SPAN></DIV></DIV></SPAN></SPAN></SPAN></DIV>
+<DIV style=3D"FONT-FAMILY: Tahoma; WIDOWS: 1">
+<DIV style=3D"POSITION: static !important">
+<P class=3DMsoNormal=20
+style=3D"FONT-SIZE: 16px; MARGIN-BOTTOM: 0px; FONT-FAMILY: Calibri; MARGIN-TO=
+P: 0px; LINE-HEIGHT: 26px; font-variant-numeric: normal; font-variant-east-as=
+ian: normal; font-stretch: normal"><SPAN=20
+style=3D"FONT-SIZE: 10pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)">General=20
+Manager</SPAN></P>
+<P class=3DMsoNormal=20
+style=3D"FONT-SIZE: 16px; MARGIN-BOTTOM: 0px; FONT-FAMILY: Calibri; MARGIN-TO=
+P: 0px; LINE-HEIGHT: 26px; font-variant-numeric: normal; font-variant-east-as=
+ian: normal; font-stretch: normal"><SPAN=20
+style=3D"FONT-SIZE: 10pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><STRONG>Domain=20
+Registrar</STRONG></SPAN></P>
+<P class=3DMsoNormal=20
+style=3D"FONT-SIZE: 16px; MARGIN-BOTTOM: 0px; FONT-FAMILY: Calibri; MARGIN-TO=
+P: 0px; LINE-HEIGHT: 26px; font-variant-numeric: normal; font-variant-east-as=
+ian: normal; font-stretch: normal"><SPAN=20
+style=3D"FONT-SIZE: 10pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><IMG=20
+border=3D0 hspace=3D0 alt=3D"" src=3D"https://images4.imgbox.com/4b/bc/efZ4ct=
+SJ_o.png"=20
+align=3Dbaseline></SPAN></P>
+<P class=3DMsoNormal=20
+style=3D"FONT-SIZE: 16px; MARGIN-BOTTOM: 0px; FONT-FAMILY: Calibri; MARGIN-TO=
+P: 0px; LINE-HEIGHT: 26px; font-variant-numeric: normal; font-variant-east-as=
+ian: normal; font-stretch: normal"><SPAN=20
+style=3D"FONT-SIZE: 10pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"></SPAN><SPAN=20
+style=3D"FONT-SIZE: 10pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"><A=20
+href=3D"https://www.domainregistrar.cn">https://www.domainregistrar.cn</A></S=
+PAN></P>
+<P class=3DMsoNormal=20
+style=3D"FONT-SIZE: 16px; MARGIN-BOTTOM: 0px; FONT-FAMILY: Calibri; MARGIN-TO=
+P: 0px; LINE-HEIGHT: 26px; font-variant-numeric: normal; font-variant-east-as=
+ian: normal; font-stretch: normal"><SPAN=20
+style=3D"FONT-SIZE: 10pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)"></SPAN><SPAN=20
+style=3D"FONT-SIZE: 10pt; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)">Tel:=20
++86-2161918696 </SPAN><SPAN=20
+style=3D"FONT-SIZE: 13px; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125)">|=20
+</SPAN><SPAN=20
+style=3D"FONT-SIZE: 13px; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125); BACKGROUND-COLOR: transparent">Fax:=20
++86-2161918697 | </SPAN><SPAN=20
+style=3D"FONT-SIZE: 13px; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125); BACKGROUND-COLOR: transparent">Mob:=20
+[REDACTED =E2=80=93 mobile number]</SPAN></P>
+<P class=3DMsoNormal=20
+style=3D"FONT-SIZE: 16px; MARGIN-BOTTOM: 0px; MARGIN-TOP: 0px; LINE-HEIGHT: 2=
+6px; font-variant-numeric: normal; font-variant-east-asian: normal; font-stre=
+tch: normal"><SPAN=20
+style=3D"FONT-SIZE: 13px; FONT-FAMILY: Calibri, sans-serif; COLOR: rgb(31,73,=
+125); BACKGROUND-COLOR: transparent">12F=20
+Kaike Building, No. 1801 Hongmei Road, Shanghai 200233,=20
+China</SPAN></P></DIV></DIV></SPAN></DIV></BODY></HTML>
+
+--=====001_Dragon113526613820_=====--
+

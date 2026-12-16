@@ -1,0 +1,274 @@
+Return-Path: <kenny@cnnamesolution.net>
+X-Original-To: [REDACTED - recipient routing information]
+Delivered-To: [REDACTED - recipient routing information]
+Received: from postfix-inbound-5.inbound.mailchannels.net
+ (inbound-egress-7.mailchannels.net [23.83.220.5])	(using TLSv1.3 with cipher
+ TLS_AES_256_GCM_SHA384 (256/256 bits)	 key-exchange X25519 server-signature
+ RSA-PSS (2048 bits) server-digest SHA256)	(No client certificate requested)
+	by pdx1-sub0-mail-mx202.dreamhost.com (Postfix) with ESMTPS id
+ 4jm5dk3H9Cz6kNY	for <[REDACTED – recipient email]>; Fri, 11 Dec 2026 02:38:34
+ -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; d=mailchannels.net; s=arc-2022; cv=none;
+	t=1796985508;
+	b=oQXePlTARfbHwbQxW1HHrJH1AC0wrqsNJWeSlgBEPIS5vENDa3n++od2NAyG0x0PT0ZK8d
+	97YaQ1AjGAUfCnyVE4wXs7QeH0S1LpTq4lh8Od+sMzwEEYIYlYKvraSmytOmcNdvigEyax
+	jePHQkMErMhoDvc4vBogw1ceTJh1IrIlMVEkj5fomO7b0ZzLDPMqCjrIMFoFR8xTkeZHOJ
+	xPel4fXODQCLMXQqFLbXSnUOPNC8EFFcwCFDS6ryWUHiSS2zpevB25QPdGy1nvNtAwrF7N
+	2o6PgJYYpJFc3vIXn/P1vGaH+iwJnCyLvz/Gwtmsnhcwodv/o8d7aleei3QMiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=mailchannels.net;
+	s=arc-2022; t=1796985508;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=D+ubmGPIxjqnJ+fdzQ3cGO28+HJsE1P9O1eyx6XZbWs=;
+	b=Lz+W1xHPszN50CL0rbRor8zvDdW5mERpDippF8Vb525ib5bc89qPLsB2i12afTfEzU9F8e
+	X1RCcesLchZr8lT4gxWXLtue5n8uu+euQT6R5xVto+I+SkXQG1gFAtW1tTUTvegld7A2jL
+	hvtAdiApd+pJxtBUcLcaOMhKhH4cXJpQS6XKTRqr0xx13ocFjqDvHPmpslXaO2EL+Z1B1z
+	b8viGcl3rgGVAfX3U59QnVrw2UeysLNqD3HzB+f1p15o2Bixa+r5OcCY5SC6erAo3uCTZr
+	rfKIyDvcTCPchTTE80t+w9zW73LuQjdieEll69U0elLDQU392EjDDBDtyPYlJw==
+ARC-Authentication-Results: i=1;
+	inbound-rspamd-5fb6cb4f69-qt5m8;
+	none
+X-Message-ID: [REDACTED - message tracking identifier]
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com
+ [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256)
+	by 100.100.240.35 (trex/8.0.2);
+	Fri, 11 Dec 2026 10:38:33 +0000
+Authentication-Results: inbound.mailchannels.net;
+ spf=pass smtp.mailfrom=kenny@cnnamesolution.net;
+ dkim=pass header.d=cnnamesolution.net;
+ dmarc=pass (policy=none; pct=100; status=pass);
+ arc=none
+Received-SPF: pass (dmarc-service-568cfb856c-qgqt7: domain of
+ cnnamesolution.net designates 209.85.216.45 as permitted sender)
+ client-ip=209.85.216.45; envelope-from=kenny@cnnamesolution.net;
+ helo=mail-pj1-f45.google.com;
+Received: by mail-pj1-f45.google.com with SMTP id
+ 98e67ed59e1d1-3b59bcb3301so281212a91.0        for <[REDACTED - recipient email]>;
+ Fri, 11 Dec 2026 02:38:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;       
+ d=cnnamesolution.net; s=google; t=1796985508; x=1797590308;
+ darn=marcobagni.com;       
+ h=content-type:message-id:mime-version:subject:to:from:date:from:to        
+ :cc:subject:date:message-id:reply-to:content-type;       
+ bh=D+ubmGPIxjqnJ+fdzQ3cGO28+HJsE1P9O1eyx6XZbWs=;       
+ b=NEmTxedZ1HS2pg0/zf6F9gdNVgARfSMCh4SolYPxvHq5BvgUVP0koUx3w2/AgJRBFg        
+ 4WB/gVIla2Y5DvInmKVX59jmETKmNfWKODz5AXeSuAtA00xJEOHyjurBZSHF2P1GEMwT        
+ rNBEDZCQJUmZ8lcDeCiAnU6hskpyPx411Ypxo=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796985508; x=1797590308;
+        h=content-type:message-id:mime-version:subject:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=D+ubmGPIxjqnJ+fdzQ3cGO28+HJsE1P9O1eyx6XZbWs=;
+        b=K3JWkbbm1gtGNx79ATfqiaeDleChIf/QnvEhMZk2rQtAYbGaAL3906jKUQBKk4DxUK
+         JNlbdZBWCVW2CnQYAnh3Yz4rhh8Gl2mHeBtQ/dawKbl92klQtVftoictmP/U0/CXJy1P
+         io67vPBmaXx0cozN19D4+wG8sXxHSzsiXmi3L9AsWCj3q4yncXvmbmURjyN5Y03OsHO7
+         EZHMfufn5IQJp0oieYBKAbs8iskyWOsJheMP8hYd6hUy6lPQQ82Yqbkrqn/E9o0f0AtM
+         730JLlxGeCGhjjg7vxYgMSJ/2wEo+cQ3wr1d1yWFE16Ogs12rRUNXmJ9boEB1m2u681J
+         c+Lg==
+X-Gm-Message-State: AB4q+uFeuPCa89YTyStY9OolEiAbsLpE61qsn6XYhdtgXBOQ0jBbnkyG
+	xGTqmO+NaURUYOFizCvCojd134j4aOjsWVi8a9HoTba6d6r620jq131PIXkgB4Skg1PsFyWENQF
+	/f4Gi
+X-Gm-Gg: AZFdTZcDMtYFlc+gg+C3lDhmxpKbo0t1ngbRFWOPZLwcPLgjcs+PnemM6Pc/tpoukCq
+	aM/E/ZSR+wB1jZPp8pDpar17jnX0ft5c+hvVLpPhNdp21d9iA64merhyErbYmMWpPn951Z2NHg5
+	qclrxJjBryfMiouXEJojvW0JXFhsaoE5EN8/zxGvmKZbkGkhqGIMPfOR+IjoiIZFA71MiYCv2p+
+	SNHjHT3f9dyI1vYuu0XefPBlppxK830mUYvZUop4vGvbNWMFyx03kD9fHxwP4M+Ig2Dnj6QYXTx
+	hYOL2z+gudi9NqPUu0DHE0DDM7L+xDKG7MVyDLKXDt59NQFE9vLLwWmcL/HQsxt9qgMg99faavk
+	iyRVNplXdqElxUmZosj6tg1xMXDOZUbLdYlspme392phQH2P63DHYjAAqXXoWX/ZXXP75eiPUsh
+	P3pMf9Kd9XtkAfQCrFUl6SZEVCZCwvAOtWvqhmm9ecSfJGnCYCIKiPjWLDSVNvsDcynIqOl6biF
+	s+o8iyAc5g9TuInLBaiEwgf1FcQBU7MLzGDged5EK2gVscTq6VnUcwKS2drOIvHDeBWXXAhE5sb
+	5tuT5sNkTj4F5sQqfmnjBNHcluanIFSoeRmEY8CjdrM=
+X-Received: by 2002:a17:90b:41:b0:3ad:7f4d:2839 with SMTP id
+ 98e67ed59e1d1-3b8c2f27092mr750466a91.14.1796985507559;        Fri, 11 Dec
+ 2026 02:38:27 -0800 (PST)
+Received: from cnnamesolution.net ([209.141.43.87])        by smtp.gmail.com
+ with ESMTPSA id 98e67ed59e1d1-3b8bf0024c1sm2995911a91.3.2026.12.11.02.38.25
+        for <[REDACTED - recipient email]>        (version=TLS1_3
+ cipher=TLS_AES_256_GCM_SHA384 bits=256/256);        Fri, 11 Dec 2026 02:38:27
+ -0800 (PST)
+Date: Fri, 11 Dec 2026 18:38:17 +0800
+From: Kenny Liu <kenny@cnnamesolution.net>
+To: "m.bagni" <[REDACTED – recipient email]>
+Subject: marcobagni
+X-Priority: 3
+X-Has-Attach: no
+X-Mailer: Foxmail 7, 0, 1, 91[cn]
+Mime-Version: 1.0
+Message-ID: <202612111838258808470@cnnamesolution.net>
+Content-Type: multipart/alternative;
+	boundary="=====001_Dragon028082474511_====="
+
+This is a multi-part message in MIME format.
+
+--=====001_Dragon028082474511_=====
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+
+(Please Kindly forward this message to your CEO because this is urgent. If yo=
+u consider this has been sent to you wrongly, please disregard it. Thank you.)
+Dear CEO,
+This email is from China domain name registration center, which primarily dea=
+l with the domain name registration in Shanghai, China. A request was receive=
+d by us from Dekang Ltd on December 11, 2026. They desire to register "marcob=
+agni" as their internet keyword and Chinese domain names (marcobagni.cn, marc=
+obagni.com.cn, marcobagni.net.cn, marcobagni.org.cn). But after we review it,=
+ we notice this name conflicts with your company name or trademark. To resolv=
+e this situation properly, it's necessary to send a message to you and confir=
+m if Dekang Ltd is your distributor or business partner in China?
+
+=20
+Best regardsKenny Liu
+General Manager
+
+Domain Registrar
+
+
+
+Tel: +86-2161918696 Fax: +86-2161918697 Mob: [REDACTED =E2=80=93 mobile numbe=
+r]
+
+12F Kaike Building, No. 1801 Hongmei Road, Shanghai 200233, China
+
+--=====001_Dragon028082474511_=====
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html>
+<head>
+<meta content=3D"text/html; charset=3Dutf-8" http-equiv=3DContent-Type>
+</head>
+<body>
+<div style=3D"font-size:14px;font-family:Calibri;white-space:normal;word-spac=
+ing:0px;text-transform:none;font-weight:400;color:rgb(0,64,128);font-style:no=
+rmal;orphans:2;widows:1;letter-spacing:normal;background-color:rgb(255,255,25=
+5);text-indent:0px;-webkit-text-stroke-width:0px;font-variant-ligatures:norma=
+l;font-variant-caps:normal;text-decoration-thickness:initial;text-decoration-=
+style:initial;text-decoration-color:initial;"><span style=3D"font-size:14px;f=
+ont-family:Calibri, sans-serif;color:rgb(31,73,125);background-color:transpar=
+ent;"><span style=3D"font-size:15px;">
+<div style=3D"font-family:Calibri;white-space:normal;word-spacing:0px;text-tr=
+ansform:none;font-weight:400;color:rgb(0,64,128);font-style:normal;orphans:2;=
+widows:1;letter-spacing:normal;background-color:rgb(255,255,255);text-indent:=
+0px;-webkit-text-stroke-width:0px;font-variant-ligatures:normal;font-variant-=
+caps:normal;text-decoration-thickness:initial;text-decoration-style:initial;t=
+ext-decoration-color:initial;"><span style=3D"font-family:Calibri, sans-serif=
+;color:rgb(31,73,125);background-color:transparent;"><span style=3D"font-size=
+:14px;font-family:Calibri, sans-serif;color:rgb(31,73,125);background-color:t=
+ransparent;"><span style=3D"font-size:15px;"><span style=3D"font-size:15px;fo=
+nt-family:Calibri, sans-serif;color:rgb(31,73,125);"><span style=3D"font-size=
+:11pt;font-family:Calibri, sans-serif;color:rgb(31,73,125);"><span style=3D"f=
+ont-size:11pt;font-family:Calibri, sans-serif;color:rgb(31,73,125);">
+<p style=3D"margin-bottom:0px;margin-top:0px;"><span style=3D"font-size:14px;=
+font-family:Calibri, sans-serif;color:rgb(31,73,125);background-color:transpa=
+rent;"><span style=3D"font-size:15px;"><span style=3D"font-size:15px;font-fam=
+ily:Calibri, sans-serif;color:rgb(31,73,125);"><span style=3D"font-size:11pt;=
+font-family:Calibri, sans-serif;color:rgb(31,73,125);"><span style=3D"font-si=
+ze:11pt;font-family:Calibri, sans-serif;color:rgb(31,73,125);">(Please Kindly=
+ forward this message to your CEO because this is urgent. If you consider thi=
+s has been sent to you wrongly, please disregard it. Thank you.)<br>Dear=20
+CEO,<br>This email is from China domain name registration center, which prima=
+rily deal with the domain name registration in Shanghai, China. A request was=
+ received by us from Dekang Ltd on December 11, 2026. They desire to register=
+ "marcobagni" as their internet=20
+keyword and Chinese domain names (marcobagni.cn,=20
+marcobagni.com.cn, marcobagni.net.cn, marcobagni.org.cn). But after we review=
+ it, we notice this name conflicts=20
+with your company name or trademark. To resolve this situation=20
+properly, it's necessary to send a message to you and=20
+confirm if Dekang Ltd is=20
+your distributor or business partner in=20
+China?</span></span></span></span></span></p>
+<p style=3D"margin-bottom:0px;margin-top:0px;"><span style=3D"font-size:14px;=
+font-family:Calibri, sans-serif;color:rgb(31,73,125);background-color:transpa=
+rent;"><span style=3D"font-size:15px;"><span style=3D"font-size:15px;font-fam=
+ily:Calibri, sans-serif;color:rgb(31,73,125);"><span style=3D"font-size:11pt;=
+font-family:Calibri, sans-serif;color:rgb(31,73,125);"><span style=3D"font-si=
+ze:11pt;font-family:Calibri, sans-serif;color:rgb(31,73,125);"></span></span>=
+</span></span></span></span></span></span></span></span></span></span></span>=
+&nbsp;</p></div></div>
+<div><span><span style=3D"font-size:11pt;font-family:Calibri, sans-serif;colo=
+r:rgb(31,73,125);"><span style=3D"font-size:11pt;"><span style=3D"font-size:1=
+1pt;"><span style=3D"font-size:11pt;font-family:Calibri, sans-serif;color:rgb=
+(31,73,125);"><span style=3D"font-size:11pt;"><span style=3D"font-size:11pt;"=
+><span style=3D"font-size:13px;font-family:Calibri, sans-serif;color:rgb(31,7=
+3,125);">Best=20
+regards</span></div>
+<div style=3D"font-size:14px;font-family:Tahoma;white-space:normal;word-spaci=
+ng:0px;text-transform:none;font-weight:400;color:rgb(0,64,128);font-style:nor=
+mal;orphans:2;widows:2;letter-spacing:normal;background-color:rgb(255,255,255=
+);text-indent:0px;-webkit-text-stroke-width:0px;font-variant-ligatures:normal=
+;font-variant-caps:normal;text-decoration-thickness:initial;text-decoration-s=
+tyle:initial;text-decoration-color:initial;">
+<div style=3D"font-size:11pt;widows:1;">
+<div style=3D"font-size:11pt;font-family:Calibri;position:static !important;">
+<div style=3D"font-size:11pt;color:rgb(0,64,128);">
+<div style=3D"font-size:11pt;font-family:Calibri;position:static !important;">
+<div style=3D"font-size:14px;color:rgb(0,64,128);widows:2;">
+<div>
+<hr id=3DFMSigSeperator style=3D"box-sizing:border-box;height:1px;width:210px=
+;" align=3Dleft color=3D#b5c4df SIZE=3D1>
+
+<div><span id=3D_FoxFROMNAME>
+<div></div>
+<div>
+<div style=3D"font-size:11pt;font-family:Tahoma;widows:1;"><span style=3D"fon=
+t-size:11pt;font-family:Calibri, sans-serif;color:rgb(31,73,125);"><span styl=
+e=3D"font-size:11pt;"><span style=3D"font-size:11pt;">
+<div style=3D"font-size:11pt;font-family:Calibri;position:static !important;">
+<div style=3D"font-size:14px;color:rgb(0,64,128);widows:2;"><b style=3D"font-=
+size:16px;font-family:Tahoma;widows:1;background-color:transparent;"><span st=
+yle=3D"font-size:10pt;font-family:Calibri, sans-serif;color:rgb(31,73,125);">=
+Kenny=20
+Liu</span></b></div></div></span></span></span></div></div></span></div></div=
+></div></div></span></span></span></div></div></span></span></span></div>
+<div style=3D"font-family:Tahoma;widows:1;">
+<div style=3D"position:static !important;">
+<p class=3DMsoNormal style=3D"font-size:16px;margin-bottom:0px;font-family:Ca=
+libri;margin-top:0px;line-height:26px;font-variant-numeric:normal;font-varian=
+t-east-asian:normal;font-stretch:normal;"><span style=3D"font-size:10pt;font-=
+family:Calibri, sans-serif;color:rgb(31,73,125);">General=20
+Manager</span></p>
+<p class=3DMsoNormal style=3D"font-size:16px;margin-bottom:0px;font-family:Ca=
+libri;margin-top:0px;line-height:26px;font-variant-numeric:normal;font-varian=
+t-east-asian:normal;font-stretch:normal;"><span style=3D"font-size:10pt;font-=
+family:Calibri, sans-serif;color:rgb(31,73,125);"><span style=3D"font-size:10=
+pt;font-family:Calibri, sans-serif;color:rgb(31,73,125);"><span style=3D"font=
+-size:10pt;font-family:Calibri, sans-serif;color:rgb(31,73,125);"><strong>Dom=
+ain=20
+Registrar</strong></span></span></span></p>
+<p class=3DMsoNormal style=3D"font-size:16px;margin-bottom:0px;font-family:Ca=
+libri;margin-top:0px;line-height:26px;font-variant-numeric:normal;font-varian=
+t-east-asian:normal;font-stretch:normal;"><span style=3D"font-size:10pt;font-=
+family:Calibri, sans-serif;color:rgb(31,73,125);"><span style=3D"font-size:10=
+pt;font-family:Calibri, sans-serif;color:rgb(31,73,125);"><img border=3D0 hsp=
+ace=3D0 alt=3D"" src=3D"https://inboxcn.com/image727.png" width=3D180 align=
+=3Dbaseline height=3D73></span></span><span style=3D"font-size:10pt;font-fami=
+ly:Calibri, sans-serif;color:rgb(31,73,125);"><span style=3D"font-size:10pt;f=
+ont-family:Calibri, sans-serif;color:rgb(31,73,125);"></p></span></span>
+<p class=3DMsoNormal style=3D"font-size:16px;margin-bottom:0px;margin-top:0px=
+;line-height:26px;font-variant-numeric:normal;font-variant-east-asian:normal;=
+font-stretch:normal;"><span style=3D"font-size:10pt;font-family:Calibri, sans=
+-serif;color:rgb(31,73,125);">Tel:=20
++86-2161918696 </span><span style=3D"font-size:13px;font-family:Calibri, sans=
+-serif;color:rgb(31,73,125);">|=20
+</span><span style=3D"font-size:13px;font-family:Calibri, sans-serif;color:rg=
+b(31,73,125);background-color:transparent;">Fax:=20
++86-2161918697 | </span><span style=3D"font-size:13px;font-family:Calibri, sa=
+ns-serif;color:rgb(31,73,125);background-color:transparent;">Mob:=20
+[REDACTED =E2=80=93 mobile number]</span></p>
+<p class=3DMsoNormal style=3D"margin-bottom:0px;margin-top:0px;line-height:26=
+px;font-variant-numeric:normal;font-variant-east-asian:normal;font-stretch:no=
+rmal;"><font color=3D#1f497d face=3D"Calibri, sans-serif"><span style=3D"font=
+-size:13px;">12F Kaike=20
+Building, No. 1801 Hongmei Road, Shanghai 200233,=20
+China</span></font></p></div></div></span></div>
+</body>
+</html>
+
+--=====001_Dragon028082474511_=====--
+
